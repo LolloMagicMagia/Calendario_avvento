@@ -8,7 +8,9 @@ import { messages } from "../data/messages";
 const STORAGE_KEY = "advent-opened";
 
 export default function Calendar({ admin = false }: { admin?: boolean }) {
-  const now = useNow();
+  const { now: serverNow, status } = useNow();
+  // L'admin può continuare a testare anche offline, usando l'ora locale.
+  const now = serverNow ?? (admin && status === "error" ? new Date() : null);
   const [simDay, setSimDay] = useState<number | null>(null); // solo admin
   const [mood, setMood] = useState<Mood>("idle");
   const [opened, setOpened] = useState<number[]>([]);
@@ -49,7 +51,7 @@ export default function Calendar({ admin = false }: { admin?: boolean }) {
 
   return (
     <main className="page">
-      <Clock override={admin && simDay != null && simDay > 0 ? simDay : null} />
+      <Clock now={now} override={admin && simDay != null && simDay > 0 ? simDay : null} />
       <Character mood={mood} />
 
       {admin && (
@@ -65,6 +67,12 @@ export default function Calendar({ admin = false }: { admin?: boolean }) {
           <button onClick={() => setSimDay(null)}>Usa data reale</button>
           <button onClick={() => setModal(0)} hidden />
         </div>
+      )}
+
+      {!admin && status === "error" && (
+        <p className="time-error">
+          Non riesco a verificare la data. Controlla la connessione e ricarica la pagina 🐾
+        </p>
       )}
 
       <h1 className="title">🎄 Calendario dell'Avvento 🎄</h1>

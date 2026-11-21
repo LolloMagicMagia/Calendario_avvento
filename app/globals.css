@@ -67,3 +67,5 @@ button { font: inherit; }
 @keyframes wag { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
 
 @media (max-width: 520px) { .grid { grid-template-columns: repeat(4, 1fr); } .title { font-size: 1.25rem; } }
+
+.time-error { text-align: center; background: #fff; border-radius: 12px; padding: 8px 14px; max-width: 420px; margin: 0 auto 12px; font-weight: 700; color: #d90429; }
