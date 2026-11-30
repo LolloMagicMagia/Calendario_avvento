@@ -1,43 +1,81 @@
+# Nome del workflow: è quello che vedi nella scheda "Actions" di GitHub.
 name: Deploy to GitHub Pages
 
+# QUANDO PARTE
+# GitHub esegue questo file da solo quando si verifica uno di questi eventi.
 on:
+  # Ogni volta che fai "git push" sul ramo main.
   push:
     branches: [main]
+  # Permette di lanciarlo a mano dal pulsante "Run workflow" in Actions.
   workflow_dispatch:
 
+# PERMESSI
+# Cosa può fare il workflow sul tuo repo.
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: read    # leggere il codice del repo
+  pages: write      # pubblicare su GitHub Pages
+  id-token: write   # ottenere il token che prova che il deploy è autorizzato
 
+# Se fai due push ravvicinati, annulla il deploy vecchio
+# e tieni solo l'ultimo.
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
+  # JOB 1: COSTRUISCE IL SITO
   build:
+    # GitHub accende una macchina Ubuntu nuova e vuota per questo job.
     runs-on: ubuntu-latest
     steps:
+      # 1. Scarica il codice del tuo repo sulla macchina.
+      #    Senza questo passo la macchina non avrebbe nessun file.
       - uses: actions/checkout@v4
+
+      # 2. Installa Node 20.
+      #    "cache: npm" ricorda i pacchetti scaricati tra un'esecuzione e
+      #    l'altra, così le build successive sono più veloci.
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+
+      # 3. Scarica tutte le librerie (Next, React, ecc.) elencate in
+      #    package.json. Le scarica sulla macchina, perché la cartella
+      #    node_modules non è nel repo (è nel .gitignore).
       - run: npm install
+
+      # 4. Costruisce il sito statico: esegue "next build" e crea la
+      #    cartella "out/" con i file finali (HTML, CSS, JS).
       - name: Build
         run: npm run build
         env:
+          # Prefisso del sito: vale "/NomeDelRepo", per esempio
+          # "/Calendario_avvento". next.config.mjs lo usa per far
+          # trovare i file su GitHub Pages.
+          # Se usi un dominio personalizzato, togli questa riga
+          # (o lascia il valore vuoto).
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+
+      # 5. Impacchetta la cartella "out/" come "artefatto", cioè il
+      #    pacchetto che il job successivo andrà a pubblicare.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
 
+  # JOB 2: PUBBLICA IL SITO
   deploy:
+    # Parte solo se il job "build" è andato a buon fine.
     needs: build
+    # Gira su una macchina diversa, che riceve l'artefatto della build.
     runs-on: ubuntu-latest
     environment:
+      # Fa comparire la sezione "Deployments" nel repo.
       name: github-pages
+      # Link del sito pubblicato, mostrato in Actions e in Deployments.
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Prende l'artefatto e lo pubblica su GitHub Pages.
       - id: deployment
         uses: actions/deploy-pages@v4
