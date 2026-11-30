@@ -7,8 +7,8 @@ export type DayContent = {
 
 export const messages: Record<number, DayContent> = {
   1: { message: "Questo, è l'inizio del tuo avvento ❤️", gift: "Ogni pezzo trovato in giro, rappresenta la nostra sinfonia" },
-  2: { message: "Prima volta che ci siamo visti, imbarazzo, profumo, oscurità, silenzio 🎁", gift: "Lo scoprirai sta sera" },
-  3: { message: "Ciò che ci circonda è lo specchio di se stessi, quindi voglio migliorarlo", gift: "Regalo numero 1" },
+  2: { message: "Ciò che ci circonda è lo specchio di se stessi, quindi voglio migliorarlo", gift: "Regalo numero 1" },
+  3: { message: "Prima volta che ci siamo visti, imbarazzo, profumo, oscurità, silenzio 🎁", gift: "Lo scoprirai sta sera" },
   4: { message: "E come i gatti, buttano dal tavolo gli oggetti, questo che cosa?", gift: "Regalo numero 2" },
   5: { message: "I cerchi nel grano ti stanno prendendo", gift: "Regalo numero 3 - pelle " },
   6: { message: "Le foto rappresentano l'attimo? Oppure meglio viverlo? O entrambe?", gift: "🚗" },
