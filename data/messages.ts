@@ -25,11 +25,11 @@ export const messages: Record<number, DayContent> = {
   17: { message: "Ci vediamo topOHHHH", gift: "Regalo numero 13"},
   18: { message: "Oggi mi sento dolce, dolce come un bacino ❤️", gift: "Regalo numero 7" },
   19: { message: "Bisogna imparare dai propri errori vero?", gift: "Tiramisù farinoso? O forse no? 🤔" },
-  20: { message: "Ci sarà un bel viaggio nel tempo, e nell'oggettistica, non si sa mai che ci sarà una pagina di giornale", gift: "Viaggetto mumu" },
-  21: { message: "C", gift: "C" },
-  22: { message: "Il calendario è quasi finito, c'è bisogno di un refill", gift: "🎁" },
-  23: { message: "Una bella tazza di caffe servirebbe proprio per leggere la sera", gift: "Regalo Numero 14" },
-  24: { message: "Cosa hai sempre voluto avere per noi 2?", gift: "Una bella casa? Di marzapane per caso??" },
+  20: { message: "Ci sarà un bel viaggio nel tempo, e nell'oggettistica, non si sa mai che ci sarà una pagina di giornale", gift: "Ricordi felici" },
+  21: { message: "E come il vento porta emozioni, la montagna un po' di pace", gift: "Rum di vetro da Cervinia - da usarlo con discrezione" },
+  22: { message: "Una bella tazza di caffe servirebbe proprio per leggere la sera", gift: "Regalo Numero 14" },
+  23: { message: "Il calendario è quasi finito, c'è bisogno di un refill", gift: "🎁 - arriverà il 24/25, vedrai" },
+  24: { message: "Cosa hai sempre voluto avere per noi 2? Una casa?", gift: "Di marzapane per caso?? - 10 euro dovrebbero bastare, per manodopera chiama(scritto 20 Dicembre)"},
 };
 
 // Password dell'area admin (protezione leggera lato client, vedi README).
