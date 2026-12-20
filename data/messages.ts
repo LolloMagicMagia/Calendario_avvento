@@ -25,9 +25,9 @@ export const messages: Record<number, DayContent> = {
   17: { message: "Ci vediamo topOHHHH", gift: "Regalo numero 13"},
   18: { message: "Oggi mi sento dolce, dolce come un bacino ❤️", gift: "Regalo numero 7" },
   19: { message: "Bisogna imparare dai propri errori vero?", gift: "Tiramisù farinoso? O forse no? 🤔" },
-  20: { message: "Ci sarà un bel viaggio nel tempo, e nell'oggettistica, non si sa mai che ci sarà una pagina di giornale per noi", gift: "Viaggetto mumu" },
-  21: { message: "E dopo la Prima volta che ci siamo visti, imbarazzo, profumo, oscurità, silenzio 🎁", gift: "Lo scoprirai sta sera" },
-  22: { message: "Il calendario è quasi finito, c'è bisogno di un refill", gift: "Ritorna il regalo" },
+  20: { message: "Ci sarà un bel viaggio nel tempo, e nell'oggettistica, non si sa mai che ci sarà una pagina di giornale", gift: "Viaggetto mumu" },
+  21: { message: "C", gift: "C" },
+  22: { message: "Il calendario è quasi finito, c'è bisogno di un refill", gift: "🎁" },
   23: { message: "Una bella tazza di caffe servirebbe proprio per leggere la sera", gift: "Regalo Numero 14" },
   24: { message: "Cosa hai sempre voluto avere per noi 2?", gift: "Una bella casa? Di marzapane per caso??" },
 };
