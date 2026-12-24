@@ -29,7 +29,8 @@ export const messages: Record<number, DayContent> = {
   21: { message: "E come il vento porta emozioni, la montagna un po' di pace", gift: "Rum di vetro da Cervinia - da usarlo con discrezione" },
   22: { message: "Una bella tazza di caffe servirebbe proprio per leggere la sera", gift: "Regalo Numero 14" },
   23: { message: "Il calendario è quasi finito, c'è bisogno di un refill", gift: "🎁 - arriverà il 24/25, vedrai" },
-  24: { message: "Cosa hai sempre voluto avere per noi 2? Una casa?", gift: "Di marzapane per caso?? - 10 euro dovrebbero bastare, per manodopera chiama(scritto 20 Dicembre)"},
+  24: { message: "Cosa hai sempre voluto avere per noi 2? Una casa?", gift: "Di marzapane per caso?? - per manodopera chiama, + serata falò"},
+  25: { message: "Buon Natale ❤️, il mega regalo arriverà ma nel mentre", gift: "🎁" },
 };
 
 // Password dell'area admin (protezione leggera lato client, vedi README).
